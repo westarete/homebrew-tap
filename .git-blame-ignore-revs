@@ -1,0 +1,6 @@
+# Commits that only reformat files. GitHub's blame view skips them, and
+# locally `git config blame.ignoreRevsFile .git-blame-ignore-revs` does
+# the same, so blame shows who last changed the words.
+
+# Put each Markdown paragraph on one line.
+313c2e1616bc48aa3c13e9baa56c29b102f63e93
