@@ -247,8 +247,7 @@ All Markdown in this repository is formatted with
 Before committing any `.md` changes, run:
 
 ```sh
-npx prettier --write "**/*.md"
-npx markdownlint-cli2 "**/*.md"
+bin/format-markdown
 ```
 
-Both must pass with no errors before committing.
+It formats every Markdown file and checks for Markdown that renders wrongly or has a broken link, using the exact tool versions in `.markdown-tool-versions`. It needs only Node. CI runs the same script with `--check`, which fails only on invalid Markdown, never on formatting.

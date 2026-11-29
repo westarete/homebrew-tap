@@ -97,18 +97,15 @@ terminal opened at the repo.
 **Never run `sudo` or elevated-privilege commands.** If something truly
 needs that, describe the issue and stop.
 
-## Markdown
+## The Markdown command
 
-After editing any `.md` file, format and lint the whole repo:
+Run it after editing any `.md` file to format the whole repo and check it for invalid Markdown:
 
-```sh
-npx prettier --write "**/*.md"
-npx markdownlint-cli2 "**/*.md"
-```
+    bin/format-markdown
 
-Always run across the full repo, never scoped to specific files. Write
-long single-line paragraphs and let Prettier wrap. Do not hand-format,
-and do not re-edit a file to undo what the formatter did.
+It runs Prettier and markdownlint-cli2 through `npx` at the exact versions pinned in `.markdown-tool-versions`. CI runs the same script with `--check`, which skips Prettier and fails only on invalid Markdown: Markdown that renders wrongly or has a link that can't work. Always use the script, in Cowork too; never run `prettier` or `markdownlint-cli2` directly, because a different version formats text differently.
+
+Write each paragraph as one long line. Do not hand-format, and do not re-edit a file to undo what the formatter did.
 
 ## Git workflow
 
@@ -117,10 +114,7 @@ the exact message you proposed in chat.** "Commit when you're done" is
 not pre-approval of a message. Commit messages follow Tim Pope's
 [A note about Git commit messages](https://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).
 
-For the git-commit skill, the project's CHECK command is
-`npx prettier --check "**/*.md" && npx markdownlint-cli2 "**/*.md"`.
-There is no separate FORMAT command — run the Prettier write command
-first if check fails, then re-run check.
+Before committing, run [the Markdown command](#the-markdown-command).
 
 ### When process fails
 
