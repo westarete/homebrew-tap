@@ -22,16 +22,16 @@ jobs:
   # which checks that the binary installs and runs — not its formatting.
 
   # Fails only on invalid Markdown: Markdown that renders wrongly or has a
-  # link that can't work. It runs the same bin/format-markdown everyone
-  # runs locally, with --check, which skips Prettier. GitHub-hosted
-  # ubuntu-latest already has Node, so there is nothing to install.
+  # link that can't work. It runs the same `mise run markdown` everyone
+  # runs locally, with --check, which skips Prettier.
   markdown:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      # markdownlint-cli2 through npx, at the version pinned in
-      # .markdown-tool-versions. --check skips Prettier and rewrites nothing.
+      # Installs the Markdown tools pinned in mise.toml.
+      - uses: jdx/mise-action@v5
+      # --check skips Prettier, so it fails only on invalid Markdown.
       - name: Check Markdown
-        run: bin/format-markdown --check
+        run: mise run markdown --check
 

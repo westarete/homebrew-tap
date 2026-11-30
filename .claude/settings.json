@@ -1,8 +1,9 @@
 {
+  "autoMemoryEnabled": false,
   "permissions": {
     "allow": [
-      "Bash(bin/format-markdown)",
-      "Bash(bin/format-markdown *)"
+      "Bash(mise run markdown)",
+      "Bash(mise run markdown *)"
     ]
   }
 }

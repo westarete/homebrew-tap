@@ -1,0 +1,19 @@
+# The tools this repo's commands use. `mise install` installs them, and
+# CI installs the same versions with jdx/mise-action.
+#
+# Prettier's patch releases wrap text differently, so its version is
+# exact. To move to a new release, change the number here, run
+# `mise run markdown`, and commit the result as its own change.
+[tools]
+"npm:prettier" = "3.9.9"
+"npm:markdownlint-cli2" = "0.23.3"
+
+[tasks.markdown]
+description = "Format all Markdown with Prettier, then check it with markdownlint"
+usage = 'flag "--check" help="Skip Prettier and only check for invalid Markdown, as CI does"'
+run = """
+if [ "${usage_check:-false}" != "true" ]; then
+  prettier --write "**/*.md"
+fi
+markdownlint-cli2 "**/*.md"
+"""

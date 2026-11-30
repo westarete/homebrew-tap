@@ -4,11 +4,9 @@
 
 This file governs agent behavior in this repository: communication habits, process discipline, Markdown quality, and Git hygiene.
 
-## Do not use the agent memory system
+## Corrections go in the repo, not memory
 
-Do not write to or rely on a per-machine agent memory store (for example, a `memory/` directory or a `MEMORY.md` index outside this repo). Memory written on one machine does not exist on another, so a habit saved there silently fails to apply elsewhere and creates machine-specific behavior the developer cannot see or review.
-
-Durable lessons belong **in this repository** instead — in this file, or in the relevant skill — where they are version-controlled, reviewable in a diff, and present on every machine that checks out the repo. If you catch yourself wanting to "remember" something for next time, propose the edit to this file or a skill in the same reply.
+Never save a lesson to Claude's memory, in Claude Code, chat, or Cowork, even when the user asks you to remember something. Memory fixes the behavior for one person, and everyone else on the team keeps getting it. When the user corrects you, or you want to remember something for next time, load `operations:shared-behavior` and propose where the fix belongs: this file, a skill in `.claude/skills/`, or a skill in West Arete's marketplace.
 
 ## Working with the developer
 
@@ -59,9 +57,9 @@ Assume the **current working directory is this repository's root**. Invoke tools
 
 Run it after editing any `.md` file to format the whole repo and check it for invalid Markdown:
 
-    bin/format-markdown
+    mise run markdown
 
-It runs Prettier and markdownlint-cli2 through `npx` at the exact versions pinned in `.markdown-tool-versions`. CI runs the same script with `--check`, which skips Prettier and fails only on invalid Markdown: Markdown that renders wrongly or has a link that can't work. Always use the script, in Cowork too; never run `prettier` or `markdownlint-cli2` directly, because a different version formats text differently.
+It runs Prettier and markdownlint-cli2 at the exact versions pinned in `mise.toml`. CI runs `mise run markdown --check`, which skips Prettier and fails only on invalid Markdown: Markdown that renders wrongly or has a link that can't work. Always use the task, in Cowork too; never run `prettier` or `markdownlint-cli2` directly, because a different version formats text differently.
 
 Write each paragraph as one long line. Do not hand-format, and do not re-edit a file to undo what the formatter did.
 

@@ -167,7 +167,7 @@ The canonical source for both is `brew tap-new <user>/<repo>`, which generates u
 All Markdown in this repository is formatted with [Prettier](https://prettier.io/) and checked with [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2). Before committing any `.md` changes, run:
 
 ```sh
-bin/format-markdown
+mise run markdown
 ```
 
-It formats every Markdown file and checks for Markdown that renders wrongly or has a broken link, using the exact tool versions in `.markdown-tool-versions`. It needs only Node. CI runs the same script with `--check`, which fails only on invalid Markdown, never on formatting.
+It formats every Markdown file and checks for Markdown that renders wrongly or has a broken link, using the exact tool versions in `mise.toml`, which `mise install` installs. CI runs it with `--check`, which fails only on invalid Markdown, never on formatting.
